@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from pages.login_page import LoginPage
 from utils.helpers import login
 
 URL = "https://www.saucedemo.com"
@@ -14,14 +15,19 @@ TEST_CREDENTIALS = {
 def test_login_exitoso_y_redirecciona_a_inventario(driver):
     # Configura espera explícita en máximo 5 segundos
     wait = WebDriverWait(driver, 5)
+    login_page = LoginPage(driver)
 
     # Abrir página
-    driver.get(URL)
+    # driver.get(URL)
+    login_page.abrir()
 
-    login(
-        driver,
-        TEST_CREDENTIALS["valid"]["username"],
-        TEST_CREDENTIALS["valid"]["password"],
+    # login(
+    #     driver,
+    #     TEST_CREDENTIALS["valid"]["username"],
+    #     TEST_CREDENTIALS["valid"]["password"],
+    # )
+    login_page.login(
+        TEST_CREDENTIALS["valid"]["username"], TEST_CREDENTIALS["valid"]["password"]
     )
 
     # Espera a que el contenedor del inventario sea visible
