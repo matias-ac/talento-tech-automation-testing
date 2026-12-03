@@ -129,3 +129,49 @@ def test_carrito_navega_a_pagina_de_carrito(driver):
     assert "/cart.html" in driver.current_url
     cart_title = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
     assert cart_title.text == "Your Cart"
+
+
+def test_carrito_muestra_producto_anadido_correctamente(driver):
+    # Configura espera explícita en máximo 5 segundos
+    wait = WebDriverWait(driver, 5)
+
+    # Abrir página
+    driver.get(URL)
+
+    login(
+        driver,
+        TEST_CREDENTIALS["valid"]["username"],
+        TEST_CREDENTIALS["valid"]["password"],
+    )
+
+    # Esperar el catálogo, agregar el primer producto y navegar al carrito
+    wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
+    driver.find_element(
+        By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
+    ).click()
+    driver.find_element(By.CSS_SELECTOR, "[data-test='shopping-cart-link']").click()
+
+    # Esperar a que la lista del carrito sea visible
+    cart_list = wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='cart-list']"))
+    )
+
+    # Obtener ítems en el carrito y verificar que haya exactamente 1
+    cart_items = cart_list.find_elements(By.CLASS_NAME, "cart_item")
+    assert len(cart_items) == 1
+
+    # Capturar el primer ítem y validar cantidad, nombre y precio
+    first_cart_item = cart_items[0]
+    item_quantity = first_cart_item.find_element(
+        By.CSS_SELECTOR, "[data-test='item-quantity']"
+    )
+    item_name = first_cart_item.find_element(
+        By.CSS_SELECTOR, "[data-test='inventory-item-name']"
+    )
+    item_price = first_cart_item.find_element(
+        By.CSS_SELECTOR, "[data-test='inventory-item-price']"
+    )
+
+    assert item_quantity.text == "1"
+    assert item_name.text == "Sauce Labs Backpack"
+    assert item_price.text == "$29.99"
