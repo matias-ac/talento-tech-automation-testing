@@ -29,33 +29,16 @@ def test_login_exitoso_y_redirecciona_a_inventario(driver):
 
 
 def test_login_fallido_muestra_error_de_credenciales(driver):
-    # Configura espera explícita en máximo 5 segundos
-    wait = WebDriverWait(driver, 5)
     login_page = LoginPage(driver)
+    invalid_credentials_error_message = (
+        "Epic sadface: Username and password do not match any user in this service"
+    )
 
-    # Navegar a la URL de SauceDemo
-    # driver.get(URL)
     login_page.abrir()
-
-    # login(
-    #     driver,
-    #     TEST_CREDENTIALS["invalid"]["username"],
-    #     TEST_CREDENTIALS["invalid"]["password"],
-    # )
     login_page.login(
         TEST_CREDENTIALS["invalid"]["username"], TEST_CREDENTIALS["invalid"]["password"]
     )
 
-    # Espera a que el contenedor del error sea visible
-    # error_container = wait.until(
-    #    EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='error']"))
-    # )
-
-    # Valida que el contenedor del error tenga el texto indicando las credenciales inválidas
-    invalid_credentials_error_message = (
-        "Epic sadface: Username and password do not match any user in this service"
-    )
-    # assert invalid_credentials_error_message in error_container.text
     assert invalid_credentials_error_message in login_page.obtener_mensaje_error()
 
 
