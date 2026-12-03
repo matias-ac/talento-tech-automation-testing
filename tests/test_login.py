@@ -1,5 +1,5 @@
-import pytest
-from selenium import webdriver
+# import pytest
+# from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -13,16 +13,16 @@ TEST_CREDENTIALS = {
 }
 
 
-@pytest.fixture
-def driver():
-    # Iniciar el navegador
-    driver = webdriver.Chrome()
-
-    # Pasa el driver a cada test
-    yield driver
-
-    # Cierra el driver después de la ejecución de cada test
-    driver.quit()
+# @pytest.fixture
+# def driver():
+#     # Iniciar el navegador
+#     driver = webdriver.Chrome()
+#
+#     # Pasa el driver a cada test
+#     yield driver
+#
+#     # Cierra el driver después de la ejecución de cada test
+#     driver.quit()
 
 
 def test_login_exitoso_y_redirecciona_a_inventario(driver):

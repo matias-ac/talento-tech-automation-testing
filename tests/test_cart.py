@@ -1,5 +1,5 @@
-import pytest
-from selenium import webdriver
+# import pytest
+# from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -12,16 +12,16 @@ TEST_CREDENTIALS = {
 }
 
 
-@pytest.fixture
-def driver():
-    # Iniciar el navegador
-    driver = webdriver.Chrome()
-
-    # Pasa el driver a cada test
-    yield driver
-
-    # Cierra el driver después de la ejecución de cada test
-    driver.quit()
+# @pytest.fixture
+# def driver():
+#     # Iniciar el navegador
+#     driver = webdriver.Chrome()
+#
+#     # Pasa el driver a cada test
+#     yield driver
+#
+#     # Cierra el driver después de la ejecución de cada test
+#     driver.quit()
 
 
 def test_carrito_agrega_primer_producto_al_hacer_click(driver):
@@ -114,7 +114,9 @@ def test_carrito_navega_a_pagina_de_carrito(driver):
 
     # Obtener y hacer click en el ícono del carrito
     cart_link = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-test='shopping-cart-link']"))
+        EC.element_to_be_clickable(
+            (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
+        )
     )
     cart_link.click()
 
