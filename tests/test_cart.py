@@ -91,3 +91,41 @@ def test_carrito_incrementa_contador_al_agregar_producto(driver):
     )
     assert cart_badge.is_displayed()
     assert cart_badge.text == "1"
+
+
+def test_carrito_navega_a_pagina_de_carrito(driver):
+    # Configura espera explícita en máximo 5 segundos
+    wait = WebDriverWait(driver, 5)
+
+    # Abrir página
+    driver.get(URL)
+
+    login(
+        driver,
+        TEST_CREDENTIALS["valid"]["username"],
+        TEST_CREDENTIALS["valid"]["password"],
+    )
+
+    # Esperar a que el contenedor del catálogo sea visible y agregar un producto
+    wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
+    driver.find_element(
+        By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
+    ).click()
+
+    # Obtener y hacer click en el ícono del carrito
+    cart_link = wait.until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-test='shopping-cart-link']"))
+    )
+    cart_link.click()
+
+    # Esperar a que el contenedor del carrito sea visible
+    wait.until(
+        EC.visibility_of_element_located(
+            (By.CSS_SELECTOR, "[data-test='cart-contents-container']")
+        )
+    )
+
+    # Verificar redirección a /cart.html y título "Your Cart"
+    assert "/cart.html" in driver.current_url
+    cart_title = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
+    assert cart_title.text == "Your Cart"
