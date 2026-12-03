@@ -13,30 +13,16 @@ TEST_CREDENTIALS = {
 
 
 def test_login_exitoso_y_redirecciona_a_inventario(driver):
-    # Configura espera explícita en máximo 5 segundos
     wait = WebDriverWait(driver, 5)
     login_page = LoginPage(driver)
 
-    # Abrir página
-    # driver.get(URL)
     login_page.abrir()
-
-    # login(
-    #     driver,
-    #     TEST_CREDENTIALS["valid"]["username"],
-    #     TEST_CREDENTIALS["valid"]["password"],
-    # )
     login_page.login(
         TEST_CREDENTIALS["valid"]["username"], TEST_CREDENTIALS["valid"]["password"]
     )
-
-    # Espera a que el contenedor del inventario sea visible
     wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
 
-    # Valida que estamos en la ruta de redirección luego del login exitoso
     assert "/inventory.html" in driver.current_url
-
-    # Valida que el elemento con título "Products" está visible
     assert (
         driver.find_element(By.CSS_SELECTOR, "[data-test='title']").text == "Products"
     )
