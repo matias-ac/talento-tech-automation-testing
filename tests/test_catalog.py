@@ -14,41 +14,16 @@ TEST_CREDENTIALS = {
 
 
 def test_catalogo_contiene_titulo_correcto(driver):
-    # Configura espera explícita en máximo 5 segundos
-    # wait = WebDriverWait(driver, 5)
     login_page = LoginPage(driver)
     inventory_page = InventoryPage(driver)
 
-    # Abrir página
-    # driver.get(URL)
     login_page.abrir()
-
-    # login(
-    #     driver,
-    #     TEST_CREDENTIALS["valid"]["username"],
-    #     TEST_CREDENTIALS["valid"]["password"],
-    # )
     login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
 
-    # - obtener el elemento contenedor del título del header (`.app_logo`)
-    # header_title_element = wait.until(
-    #     EC.visibility_of_element_located((By.CLASS_NAME, "app_logo"))
-    # )
-
-    # - verificar que el texto del título del header sea "Swag Labs"
-    # assert header_title_element.text == "Swag Labs"
     assert inventory_page.obtener_titulo_header() == "Swag Labs"
-
-    # - obtener el elemento contenedor de productos (`data-test="title"`)
-    # products_container_title = wait.until(
-    #     EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='title']"))
-    # )
-
-    # - verificar que el título del catálogo sea "Products"
-    # assert products_container_title.text == "Products"
     assert inventory_page.obtener_titulo_seccion() == "Products"
 
 
