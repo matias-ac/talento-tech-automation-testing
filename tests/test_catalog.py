@@ -1,12 +1,6 @@
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
-
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
-from utils.helpers import login
 
-URL = "https://www.saucedemo.com"
 TEST_CREDENTIALS = {
     "valid": {"username": "standard_user", "password": "secret_sauce"},
     "invalid": {"username": "usuario_incorrecto", "password": "password_incorrecta"},
