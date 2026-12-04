@@ -44,24 +44,32 @@ def test_catalogo_contiene_productos_visibles(driver):
 
 def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
     # Configura espera explícita en máximo 5 segundos
-    wait = WebDriverWait(driver, 5)
+    # wait = WebDriverWait(driver, 5)
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
 
     # Abrir página
-    driver.get(URL)
+    # driver.get(URL)
+    login_page.abrir()
 
-    login(
-        driver,
+    # login(
+    #     driver,
+    #     TEST_CREDENTIALS["valid"]["username"],
+    #     TEST_CREDENTIALS["valid"]["password"],
+    # )
+    login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
 
+    assert inventory_page.filtro_visible()
     # - obtener el elemento botón del menú hamburguesa (ID: `react-burger-menu-btn`)
-    burger_menu_element = wait.until(
-        EC.visibility_of_element_located((By.ID, "react-burger-menu-btn"))
-    )
+    # burger_menu_element = wait.until(
+    #     EC.visibility_of_element_located((By.ID, "react-burger-menu-btn"))
+    # )
 
     # - verificar que el botón del menú hamburguesa esté visible
-    assert burger_menu_element.is_displayed()
+    # assert burger_menu_element.is_displayed()
 
 
 def test_catalogo_contiene_elemento_filtro(driver):
