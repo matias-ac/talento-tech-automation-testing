@@ -29,43 +29,18 @@ def test_carrito_agrega_primer_producto_al_hacer_click(driver):
     assert inventory_page.obtener_texto_boton_producto(producto) == "Remove"
 
 
-@pytest.mark.only
 def test_carrito_incrementa_contador_al_agregar_producto(driver):
-    # Configura espera explícita en máximo 5 segundos
-    # wait = WebDriverWait(driver, 5)
     login_page = LoginPage(driver)
     inventory_page = InventoryPage(driver)
     producto = "Sauce Labs Backpack"
-    # Abrir página
-    # driver.get(URL)
 
-    # login(
-    #     driver,
-    #     TEST_CREDENTIALS["valid"]["username"],
-    #     TEST_CREDENTIALS["valid"]["password"],
-    # )
     login_page.abrir()
     login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
-    # Esperar a que el contenedor del catálogo sea visible
-    # wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
     inventory_page.agregar_producto_por_nombre(producto)
-    # Hacer click en el botón "Add to cart" del primer producto
-    # add_button = driver.find_element(
-    #     By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
-    # )
-    # add_button.click()
-    #
-    # # Esperar a que aparezca el badge contador del carrito y verificar que sea "1"
-    # cart_badge = wait.until(
-    #     EC.visibility_of_element_located(
-    #         (By.CSS_SELECTOR, "[data-test='shopping-cart-badge']")
-    #     )
-    # )
-    # assert cart_badge.is_displayed()
-    # assert cart_badge.text == "1"
+
     assert inventory_page.obtener_cantidad_carrito() == "1"
 
 
