@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from pages.cart_page import CartPage
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 from utils.helpers import login
@@ -44,44 +45,57 @@ def test_carrito_incrementa_contador_al_agregar_producto(driver):
     assert inventory_page.obtener_cantidad_carrito() == "1"
 
 
+@pytest.mark.only
 def test_carrito_navega_a_pagina_de_carrito(driver):
     # Configura espera explícita en máximo 5 segundos
-    wait = WebDriverWait(driver, 5)
-
+    # wait = WebDriverWait(driver, 5)
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
+    cart_page = CartPage(driver)
+    producto = "Sauce Labs Backpack"
     # Abrir página
-    driver.get(URL)
+    # driver.get(URL)
 
-    login(
-        driver,
+    # login(
+    #     driver,
+    #     TEST_CREDENTIALS["valid"]["username"],
+    #     TEST_CREDENTIALS["valid"]["password"],
+    # )
+    login_page.abrir()
+    login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
-
+    inventory_page.agregar_producto_por_nombre(producto)
+    inventory_page.ir_al_carrito()
+    cart_page.esperar_carga()
     # Esperar a que el contenedor del catálogo sea visible y agregar un producto
-    wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
-    driver.find_element(
-        By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
-    ).click()
-
-    # Obtener y hacer click en el ícono del carrito
-    cart_link = wait.until(
-        EC.element_to_be_clickable(
-            (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
-        )
-    )
-    cart_link.click()
+    # wait.until(EC.visibility_of_element_located((By.ID, "inventory_container")))
+    # driver.find_element(
+    #     By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
+    # ).click()
+    #
+    # # Obtener y hacer click en el ícono del carrito
+    # cart_link = wait.until(
+    #     EC.element_to_be_clickable(
+    #         (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
+    #     )
+    # )
+    # cart_link.click()
 
     # Esperar a que el contenedor del carrito sea visible
-    wait.until(
-        EC.visibility_of_element_located(
-            (By.CSS_SELECTOR, "[data-test='cart-contents-container']")
-        )
-    )
-
-    # Verificar redirección a /cart.html y título "Your Cart"
+    # wait.until(
+    #     EC.visibility_of_element_located(
+    #         (By.CSS_SELECTOR, "[data-test='cart-contents-container']")
+    #     )
+    # )
+    #
+    # # Verificar redirección a /cart.html y título "Your Cart"
+    # assert "/cart.html" in driver.current_url
+    # cart_title = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
+    # assert cart_title.text == "Your Cart"
     assert "/cart.html" in driver.current_url
-    cart_title = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
-    assert cart_title.text == "Your Cart"
+    assert cart_page.obtener_titulo_seccion() == "Your Cart"
 
 
 def test_carrito_muestra_producto_anadido_correctamente(driver):
