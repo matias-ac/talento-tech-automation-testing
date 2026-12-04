@@ -29,44 +29,54 @@ def test_catalogo_contiene_titulo_correcto(driver):
 
 def test_catalogo_contiene_productos_visibles(driver):
     # Configura espera explícita en máximo 5 segundos
-    wait = WebDriverWait(driver, 5)
+    # wait = WebDriverWait(driver, 5)
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
 
     # Abrir página
-    driver.get(URL)
-
-    login(
-        driver,
+    # driver.get(URL)
+    login_page.abrir()
+    login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
 
+    # login(
+    #     driver,
+    #     TEST_CREDENTIALS["valid"]["username"],
+    #     TEST_CREDENTIALS["valid"]["password"],
+    # )
+
     # - obtener la lista de elementos de todos los productos visibles usando el selector de clase `.inventory_item`
-    products_container = wait.until(
-        EC.visibility_of_element_located((By.ID, "inventory_container"))
-    )
-    products = products_container.find_elements(By.CLASS_NAME, "inventory_item")
+    # products_container = wait.until(
+    #     EC.visibility_of_element_located((By.ID, "inventory_container"))
+    # )
+    # products = products_container.find_elements(By.CLASS_NAME, "inventory_item")
 
     # - verificar que la cantidad de productos obtenidos sea mayor a cero
-    assert len(products) > 0
+    # assert len(products) > 0
+    assert inventory_page.obtener_cantidad_productos() > 0
 
     # - capturar el primer producto de la lista (índice 0)
-    first_product = products[0]
-
-    # - obtener el elemento contenedor del nombre del primer producto (`data-test="inventory-item-name"`)
-    first_product_name = first_product.find_element(
-        By.CSS_SELECTOR, "[data-test='inventory-item-name']"
-    )
+    # first_product = products[0]
+    #
+    # # - obtener el elemento contenedor del nombre del primer producto (`data-test="inventory-item-name"`)
+    # first_product_name = first_product.find_element(
+    #     By.CSS_SELECTOR, "[data-test='inventory-item-name']"
+    # )
 
     # - verificar que el nombre del primer producto obtenido es "Sauce Labs Backpack"
-    assert first_product_name.text == "Sauce Labs Backpack"
+    # assert first_product_name.text == "Sauce Labs Backpack"
+    assert inventory_page.obtener_nombre_producto(0) == "Sauce Labs Backpack"
 
     # - obtener el elemento contenedor del precio del primer producto (`data-test="inventory-item-price"`)
-    first_product_price = first_product.find_element(
-        By.CSS_SELECTOR, "[data-test='inventory-item-price']"
-    )
+    # first_product_price = first_product.find_element(
+    #     By.CSS_SELECTOR, "[data-test='inventory-item-price']"
+    # )
 
     # - verificar que el precio del primer producto obtenido es "$29.99"
-    assert "$29.99" in first_product_price.text
+    # assert "$29.99" in first_product_price.text
+    assert "$29.99" in inventory_page.obtener_precio_producto(0)
 
 
 def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
