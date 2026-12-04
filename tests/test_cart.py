@@ -13,52 +13,17 @@ TEST_CREDENTIALS = {
 
 
 def test_carrito_agrega_primer_producto_al_hacer_click(driver):
-    # Configura espera explícita en máximo 5 segundos
-    # wait = WebDriverWait(driver, 5)
-
-    # Abrir página
-    # driver.get(URL)
-
     login_page = LoginPage(driver)
     inventory_page = InventoryPage(driver)
     producto = "Sauce Labs Backpack"
-
-    # login(
-    #     driver,
-    #     TEST_CREDENTIALS["valid"]["username"],
-    #     TEST_CREDENTIALS["valid"]["password"],
-    # )
 
     login_page.abrir()
     login_page.login(
         TEST_CREDENTIALS["valid"]["username"],
         TEST_CREDENTIALS["valid"]["password"],
     )
-
-    # Esperar a que el contenedor del catálogo sea visible
-    # products_container = wait.until(
-    #    EC.visibility_of_element_located((By.ID, "inventory_container"))
-    # )
-
-    # Capturar el primer producto visible de la lista
-    # first_product = products_container.find_elements(By.CLASS_NAME, "inventory_item")[0]
-
-    # Obtener y hacer click en el botón "Add to cart" del primer producto
-    # add_button = first_product.find_element(
-    #    By.CSS_SELECTOR, "[data-test='add-to-cart-sauce-labs-backpack']"
-    # )
-    # add_button.click()
-
     inventory_page.agregar_producto_por_nombre(producto)
 
-    # Verificar que el botón cambie a "Remove" con el selector correspondiente
-    # remove_button = wait.until(
-    #    EC.visibility_of_element_located(
-    #        (By.CSS_SELECTOR, "[data-test='remove-sauce-labs-backpack']")
-    #    )
-    # )
-    # assert remove_button.is_displayed()
-    # assert remove_button.text == "Remove"
     assert inventory_page.boton_producto_visible(producto)
     assert inventory_page.obtener_texto_boton_producto(producto) == "Remove"
 
