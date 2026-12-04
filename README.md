@@ -51,6 +51,7 @@ pip install -r requirements.txt
 - `pytest -v -m smoke`: solo ejecuta tests críticos
 - `pytest -v -m exception`: solo ejecuta tests que validan errores 
 - `pytest --html=reports/report.html --self-contained-html`
+- `pytest -m only`: solo ejecuta tests marcados como only
 
 ## Estructura del Proyecto
 
