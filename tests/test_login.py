@@ -4,11 +4,6 @@ from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 from utils.reader import read_login_csv
 
-# TEST_CREDENTIALS = {
-#     "valid": {"username": "standard_user", "password": "secret_sauce"},
-#     "invalid": {"username": "usuario_incorrecto", "password": "password_incorrecta"},
-# }
-
 
 @pytest.mark.parametrize("user_data", read_login_csv("valid_login"))
 def test_login_exitoso_y_redirecciona_a_inventario(driver, user_data):
@@ -36,11 +31,12 @@ def test_login_fallido_muestra_error_de_credenciales(driver, user_data):
     assert invalid_credentials_error_message in login_page.obtener_mensaje_error()
 
 
-# def test_login_fallido_input_password_vacio(driver):
-#     login_page = LoginPage(driver)
-#     empty_password_error_message = "Epic sadface: Password is required"
-#
-#     login_page.abrir()
-#     login_page.login(TEST_CREDENTIALS["invalid"]["username"], "")
-#
-#     assert empty_password_error_message in login_page.obtener_mensaje_error()
+@pytest.mark.parametrize("user_data", read_login_csv("empty_password"))
+def test_login_fallido_input_password_vacio(driver, user_data):
+    login_page = LoginPage(driver)
+    empty_password_error_message = "Epic sadface: Password is required"
+
+    login_page.abrir()
+    login_page.login(user_data["username"], user_data["password"])
+
+    assert empty_password_error_message in login_page.obtener_mensaje_error()
