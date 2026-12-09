@@ -11,15 +11,7 @@ def read_login_csv():
         return list(csv.DictReader(file))
 
 
-# data = read_login_csv()
-# print(data)
-
-
 def read_products_json():
     file_path = DATA_DIR / "products.json"
     with open(file_path, mode="r", encoding="utf-8") as file:
         return json.load(file)
-
-
-products = read_products_json()
-print(products)
