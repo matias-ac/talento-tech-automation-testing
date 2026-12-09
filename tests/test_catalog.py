@@ -35,17 +35,14 @@ def test_catalogo_contiene_productos_visibles(driver):
         assert producto["precio"] in inventory_page.obtener_precio_producto(indice)
 
 
-# def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
-#     login_page = LoginPage(driver)
-#     inventory_page = InventoryPage(driver)
-#
-#     login_page.abrir()
-#     login_page.login(
-#         TEST_CREDENTIALS["valid"]["username"],
-#         TEST_CREDENTIALS["valid"]["password"],
-#     )
-#
-#     assert inventory_page.menu_hamburguesa_visible()
+def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
+
+    login_page.abrir()
+    login_page.login(VALID_USER["username"], VALID_USER["password"])
+
+    assert inventory_page.menu_hamburguesa_visible()
 
 
 # def test_catalogo_contiene_elemento_filtro(driver):
