@@ -12,3 +12,9 @@ __pycache__/
 
 # carpetas de configuración de editores
 .vscode/
+
+# reportes, capturas y logs generados en ejecuciones
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
