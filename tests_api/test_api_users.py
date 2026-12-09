@@ -38,3 +38,12 @@ def test_api_crear_usuario():
     assert data["name"] == payload["name"]
     assert data["username"] == payload["username"]
     assert data["email"] == payload["email"]
+
+
+def test_api_eliminar_usuario():
+    response = requests.delete(f"{BASE_URL}/1")
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("Content-Type", "")
+    assert response.elapsed.total_seconds() < 3
+    assert response.json() == {}
