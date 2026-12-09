@@ -23,19 +23,17 @@ def test_login_exitoso_y_redirecciona_a_inventario(driver, user_data):
     assert inventory_page.obtener_titulo_seccion() == "Products"
 
 
-# def test_login_fallido_muestra_error_de_credenciales(driver):
-#     login_page = LoginPage(driver)
-#     invalid_credentials_error_message = (
-#         "Epic sadface: Username and password do not match any user in this service"
-#     )
-#
-#     login_page.abrir()
-#     login_page.login(
-#         TEST_CREDENTIALS["invalid"]["username"],
-#         TEST_CREDENTIALS["invalid"]["password"],
-#     )
-#
-#     assert invalid_credentials_error_message in login_page.obtener_mensaje_error()
+@pytest.mark.parametrize("user_data", read_login_csv("invalid_credentials"))
+def test_login_fallido_muestra_error_de_credenciales(driver, user_data):
+    login_page = LoginPage(driver)
+    invalid_credentials_error_message = (
+        "Epic sadface: Username and password do not match any user in this service"
+    )
+
+    login_page.abrir()
+    login_page.login(user_data["username"], user_data["password"])
+
+    assert invalid_credentials_error_message in login_page.obtener_mensaje_error()
 
 
 # def test_login_fallido_input_password_vacio(driver):
