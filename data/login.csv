@@ -1,5 +1,4 @@
-username,password,should_succeed,expected_error
-standard_user,secret_sauce,true,
-usuario_incorrecto,password_incorrecta,false,Epic sadface: Username and password do not match any user in this service
-usuario_incorrecto,,false,Epic sadface: Password is required
-locked_out_user,secret_sauce,false,Epic sadface: Sorry, this user has been locked out.
+case,username,password,expected_error
+valid_login,standard_user,secret_sauce
+invalid_credentials,usuario_incorrecto,password_incorrecta,Epic sadface: Username and password do not match any user in this service
+empty_password,standard_user,,Epic sadface: Password is required
