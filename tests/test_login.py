@@ -15,7 +15,7 @@ def test_login_exitoso_y_redirecciona_a_inventario(driver, user_data):
     inventory_page.esperar_carga()
 
     assert "/inventory.html" in driver.current_url
-    assert inventory_page.obtener_titulo_seccion() == "Products"
+    assert inventory_page.obtener_titulo_seccion() == "Products_FALLO"
 
 
 @pytest.mark.parametrize("user_data", read_login_csv("invalid_credentials"))
