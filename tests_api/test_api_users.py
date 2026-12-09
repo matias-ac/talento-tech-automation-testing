@@ -3,7 +3,7 @@ import requests
 BASE_URL = "https://jsonplaceholder.typicode.com/users"
 
 
-def test_api_obtener_usuario_exitoso():
+def test_api_obtener_usuario():
     response = requests.get(f"{BASE_URL}/1")
 
     assert response.status_code == 200
@@ -19,7 +19,7 @@ def test_api_obtener_usuario_exitoso():
     assert "@" in data["email"]
 
 
-def test_api_crear_usuario_exitoso():
+def test_api_crear_usuario():
     payload = {
         "name": "Juan Pérez",
         "username": "juanperez123",
