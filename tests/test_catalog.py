@@ -22,19 +22,17 @@ def test_catalogo_contiene_titulo_correcto(driver):
     assert inventory_page.obtener_titulo_seccion() == "Products"
 
 
-# def test_catalogo_contiene_productos_visibles(driver):
-#     login_page = LoginPage(driver)
-#     inventory_page = InventoryPage(driver)
-#
-#     login_page.abrir()
-#     login_page.login(
-#         TEST_CREDENTIALS["valid"]["username"],
-#         TEST_CREDENTIALS["valid"]["password"],
-#     )
-#
-#     assert inventory_page.obtener_cantidad_productos() > 0
-#     assert inventory_page.obtener_nombre_producto(0) == "Sauce Labs Backpack"
-#     assert "$29.99" in inventory_page.obtener_precio_producto(0)
+def test_catalogo_contiene_productos_visibles(driver):
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
+
+    login_page.abrir()
+    login_page.login(VALID_USER["username"], VALID_USER["password"])
+
+    assert inventory_page.obtener_cantidad_productos() > 0
+    for indice, producto in enumerate(PRODUCTS):
+        assert inventory_page.obtener_nombre_producto(indice) == producto["nombre"]
+        assert producto["precio"] in inventory_page.obtener_precio_producto(indice)
 
 
 # def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
