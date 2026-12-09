@@ -46,7 +46,7 @@ def test_catalogo_contiene_elemento_menu_hamburguesa(driver):
         TEST_CREDENTIALS["valid"]["password"],
     )
 
-    assert inventory_page.filtro_visible()
+    assert inventory_page.menu_hamburguesa_visible()
 
 
 def test_catalogo_contiene_elemento_filtro(driver):
