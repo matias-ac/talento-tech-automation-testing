@@ -72,7 +72,7 @@ class InventoryPage:
 
     def filtro_visible(self):
         return self.wait.until(
-            EC.visibility_of_element_located(self.CART_LINK)
+            EC.visibility_of_element_located(self.FILTER_SELECT)
         ).is_displayed()
 
     def carrito_visible(self):
